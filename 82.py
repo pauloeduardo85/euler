@@ -2,8 +2,9 @@ import copy
 import sys
 #carregar a matrix
 mtx = []
-with open('81_matrix_sample.txt', 'r') as file:
-#with open('82_matrix.txt', 'r') as file:
+nome = "81_matrix_sample.txt"
+#nome = "82_matrix.txt"
+with open(nome, 'r') as file:
     for line in file:
         cleaned_line = line.strip().split(",")
         numeros = [int(x) for x in cleaned_line]      
@@ -41,9 +42,7 @@ def Minimo(i,j,d):
 		cache[i][j]=mtx[i][j]+MenorDeDois(Minimo(i+1,j,False),Minimo(i,j+1,None))
 		return cache[i][j]
 	if i!=0 and d == None: #direcao lateral
-		menor = MenorDeDois(Minimo(i-1,j,True),Minimo(i+1,j,False))
-		menor = MenorDeDois(menor,Minimo(i,j+1,None))
-		cache[i][j]=mtx[i][j]+menor
+		cache[i][j]=mtx[i][j]+MenorDeDois(MenorDeDois(Minimo(i-1,j,True),Minimo(i+1,j,False)),Minimo(i,j+1,None))
 		return cache[i][j]
 	return cache[i][j]
 menor = 10**7
